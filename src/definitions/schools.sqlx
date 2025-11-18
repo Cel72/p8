@@ -1,0 +1,12 @@
+
+config {
+  type: "operations",
+  name: "schools",
+  hasOutput: true,
+}
+
+LOAD DATA OVERWRITE cs-544-458003.p8.schools
+FROM FILES (
+  uris = ["gs://cs544sec2_1/wi-schools-raw.parquet"],
+  format = "parquet"
+)

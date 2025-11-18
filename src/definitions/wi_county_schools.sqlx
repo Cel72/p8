@@ -1,0 +1,14 @@
+
+config {
+  type: "table",
+  name: "wi_county_schools",
+}
+
+WITH s AS (
+  SELECT *, ST_GEOGPOINT(longitude, latitude) AS location
+  FROM ${ref('schools')}
+)
+SELECT s.*, c.county_name
+FROM s
+JOIN ${ref('wi_counties')} AS c
+ON ST_WITHIN(s.location, c.county_geom)
